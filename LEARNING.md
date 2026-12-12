@@ -17,7 +17,7 @@
 
 ## Phase 3: AI generation
 - Prompting can require a strict JSON contract for predictable downstream parsing.
-- Provider abstraction keeps Gemini and Anthropic details behind one `generatePlan` function.
+- Gemini API calls stay server-side behind the `generatePlan` function; keep the API key out of client configuration.
 - API keys stay server-side and are read from environment variables.
 - JSON responses should be parsed inside `try/catch` and retried once when malformed.
 - Post-processing can validate generated data and correct a budget total.
@@ -62,3 +62,11 @@
 - Budget summaries are derived data and should be recalculated from stored expenses rather than persisted as a second source of truth.
 - Case-insensitive category merging lets planned labels and entered expense labels remain practical for users.
 - Recharts grouped bars make planned-versus-actual comparisons visible while text labels and alerts keep status accessible without colour alone.
+
+## Phase 9: Weather-aware planning
+- Call third-party weather APIs from the server so browser clients never need provider credentials and API failures can be normalized centrally.
+- Geocoding should try the complete venue string first, then simpler comma-separated place names to handle street and building details.
+- Deterministic threshold checks make risk flags reproducible; AI should turn those flags into event-specific recommendations rather than decide the underlying weather facts.
+- Ground AI prompts in normalized provider data and explicitly prohibit invented forecast values, especially when the source is only a seasonal estimate.
+- Cache generated advice with its timestamp and source mode so event views can show what guidance was based on and avoid unnecessary regeneration.
+- Keep graceful fallbacks explicit: forecast-only fields such as rain probability are null for archive estimates, and unsupported locations or provider failures should produce actionable messages.

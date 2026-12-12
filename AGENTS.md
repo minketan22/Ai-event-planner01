@@ -21,6 +21,8 @@ An event planning API and React client. Users can register, authenticate, create
 - `GET /api/events` (Bearer token)
 - `POST /api/events` (Bearer token)
 - `GET /api/events/:id` (Bearer token)
+- `GET /api/events/:id/weather` (Bearer token, owner only)
+- `POST /api/events/:id/weather-advice` (Bearer token, owner only, rate limited)
 - `PUT /api/events/:id` (Bearer token)
 - `DELETE /api/events/:id` (Bearer token)
 - `POST /api/events/:id/expenses` (Bearer token, owner only)
@@ -34,7 +36,7 @@ An event planning API and React client. Users can register, authenticate, create
 - `POST /api/rsvp/:token` (public, rate limited)
 
 ## Environment variables
-See `server/.env.example`: `PORT`, `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL`, `AI_PROVIDER`, `AI_MODEL`, `GEMINI_API_KEY`, and `ANTHROPIC_API_KEY`.
+See `server/.env.example`: `PORT`, `MONGO_URI` (MongoDB Atlas), `JWT_SECRET`, `CLIENT_URL`, `AI_MODEL`, and `GEMINI_API_KEY`. Gemini is the only supported AI provider.
 
 ## Run commands
 ```powershell
@@ -57,3 +59,4 @@ npm run dev
 - Keep client API calls in `client/src/api.js` and authentication state in `client/src/context/AuthContext.jsx`.
 - Keep RSVP pages public while organizer event and guest data remain protected.
 - Keep occasion template guidance server-side; public template responses must not expose `aiHints`.
+- Weather planning uses Open-Meteo without an API key; daily forecasts are available up to 16 days ahead, with farther dates shown as approximate same-date-last-year seasonal estimates.

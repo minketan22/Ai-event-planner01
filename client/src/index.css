@@ -159,6 +159,51 @@ input[aria-invalid="true"] { border-color: #b55235; }
 .form-panel .error { margin-top: 2px; }
 .page-heading .primary-button { flex: 0 0 auto; }
 .event-card h2, .event-card p, .plan-preview h2, .plan-description { overflow-wrap: anywhere; }
+.weather-card { margin: 25px 0; }
+.weather-heading-row, .weather-summary, .weather-advice-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.weather-heading-row { margin-bottom: 20px; }
+.weather-heading-row h2 { margin: 5px 0 0; }
+.weather-mode, .weather-flag, .advice-risk { display: inline-flex; align-items: center; border: 1px solid #c5cec5; border-radius: 3px; padding: 6px 9px; color: #173f35; background: #edf2ec; font: 700 11px Arial, sans-serif; }
+.mode-seasonal-estimate { color: #765a1f; border-color: #d6c48f; background: #fbf3dc; }
+.weather-summary { justify-content: flex-start; padding: 17px 0; border-top: 1px solid #e8e1d6; }
+.weather-emoji { font-size: 36px; line-height: 1; }
+.weather-summary > div { display: grid; gap: 5px; }
+.weather-summary strong { color: #173f35; font: 700 17px Arial, sans-serif; }
+.weather-summary > div span { color: #68736a; font: 13px Arial, sans-serif; }
+.weather-refresh { margin-left: auto; }
+.weather-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; border: 1px solid #ded8cc; background: #ded8cc; }
+.weather-metrics div { min-width: 0; background: #fffdf8; padding: 14px; }
+.weather-metrics span, .weather-metrics strong { display: block; }
+.weather-metrics span { color: #8b8d84; font: 11px Arial, sans-serif; }
+.weather-metrics strong { margin-top: 6px; color: #173f35; font: 700 14px Arial, sans-serif; overflow-wrap: anywhere; }
+.weather-flags { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 0; color: #173f35; font: 13px Arial, sans-serif; }
+.weather-flags > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.weather-flag { text-transform: capitalize; }
+.risk-label { text-transform: capitalize; }
+.weather-empty { display: grid; gap: 13px; color: #68736a; font: 13px/1.5 Arial, sans-serif; }
+.weather-details-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+.weather-details-form .error { grid-column: 1 / -1; }
+.weather-details-form button { min-height: 41px; }
+.weather-advice-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid #e8e1d6; padding-top: 17px; }
+.weather-advice-actions .error { flex: 1 1 250px; }
+.weather-advice { border-top: 1px solid #e8e1d6; margin-top: 20px; padding-top: 20px; color: #53615a; font: 13px/1.55 Arial, sans-serif; }
+.weather-advice-title { align-items: flex-start; flex-wrap: wrap; }
+.weather-advice-title h3 { display: flex; align-items: center; gap: 10px; margin: 0; color: #173f35; font: 700 18px Georgia, serif; }
+.weather-advice-title > span { font: 12px Arial, sans-serif; }
+.risk-low { color: #255c40; background: #e2f0e4; border-color: #bfd6c4; }
+.risk-medium { color: #765a1f; background: #f8efd6; border-color: #e1ce98; }
+.risk-high { color: #a14f3a; background: #f8e4dc; border-color: #e4b9aa; }
+.weather-advice-summary { color: #173f35; font-size: 15px; }
+.weather-advice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.weather-advice h4 { margin: 0 0 9px; color: #173f35; font: 700 12px Arial, sans-serif; }
+.weather-advice-grid p, .weather-advice-grid ul { margin: 0; }
+.weather-advice-grid ul { padding-left: 19px; }
+.weather-advice-section { border-top: 1px solid #eee9df; margin-top: 18px; padding-top: 16px; }
+.timing-suggestion, .weather-checklist-addition { display: flex; align-items: center; justify-content: space-between; gap: 15px; border-top: 1px solid #eee9df; padding: 10px 0; }
+.timing-suggestion { align-items: flex-start; }
+.timing-suggestion strong { flex: 0 0 38%; color: #173f35; }
+.timing-suggestion span { flex: 1; }
+.weather-checklist-addition > span { min-width: 0; overflow-wrap: anywhere; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .auth-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
 .auth-intro { display: flex; flex-direction: column; justify-content: space-between; padding: 36px 8%; background: #173f35; color: #f5f1e8; }
@@ -187,4 +232,4 @@ legend { color: #53615a; font: 700 12px Arial, sans-serif; margin-bottom: 8px; }
 .rsvp-success h1 { font-size: 42px; }
 .rsvp-success p { color: #68736a; font: 14px/1.6 Arial, sans-serif; margin-bottom: 25px; }
 @media (max-width: 900px) { .template-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 760px) { .navbar { height: auto; min-height: 70px; padding: 16px 18px; } .navbar nav a:first-child, .user-name { display: none; } .navbar nav { gap: 13px; } .nav-action { padding: 10px 12px; } .page-shell { padding: 38px 18px 60px; } .page-heading, .detail-top { align-items: stretch; flex-direction: column; margin-bottom: 35px; } .page-heading h1, .detail-top h1 { font-size: 43px; } .page-heading .primary-button { align-self: flex-start; } .event-grid, .detail-grid { grid-template-columns: 1fr; } .budget-panel, .guests-panel { grid-column: auto; } .planner-layout { grid-template-columns: 1fr; } .template-grid { grid-template-columns: 1fr; } .preview-panel { min-height: 330px; padding: 22px; } .preview-empty { min-height: 260px; } .preview-header { align-items: flex-start; flex-direction: column; } .preview-header .primary-button { width: 100%; } .agenda-row { grid-template-columns: 82px 1fr; gap: 10px; } .detail-stats { grid-template-columns: 1fr; } .detail-stats div { padding: 14px 16px; } .invite-bar, .section-heading { align-items: stretch; flex-direction: column; } .invite-bar .secondary-button { align-self: flex-start; } .guest-stats { grid-template-columns: repeat(2, 1fr); } .budget-summary-cards, .budget-categories, .expense-form { grid-template-columns: 1fr; } .expense-row { grid-template-columns: 1fr auto; } .expense-actions { grid-column: 1 / -1; } .auth-page { grid-template-columns: 1fr; } .auth-intro { min-height: 330px; padding: 25px 25px 40px; } .auth-intro > div { margin-top: 60px; padding: 0; } .auth-intro h1 { font-size: 48px; } .auth-panel { padding: 45px 25px; } .choice-row { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .navbar { height: auto; min-height: 70px; padding: 16px 18px; } .navbar nav a:first-child, .user-name { display: none; } .navbar nav { gap: 13px; } .nav-action { padding: 10px 12px; } .page-shell { padding: 38px 18px 60px; } .page-heading, .detail-top { align-items: stretch; flex-direction: column; margin-bottom: 35px; } .page-heading h1, .detail-top h1 { font-size: 43px; } .page-heading .primary-button { align-self: flex-start; } .event-grid, .detail-grid { grid-template-columns: 1fr; } .budget-panel, .guests-panel { grid-column: auto; } .planner-layout { grid-template-columns: 1fr; } .template-grid { grid-template-columns: 1fr; } .preview-panel { min-height: 330px; padding: 22px; } .preview-empty { min-height: 260px; } .preview-header { align-items: flex-start; flex-direction: column; } .preview-header .primary-button { width: 100%; } .agenda-row { grid-template-columns: 82px 1fr; gap: 10px; } .detail-stats { grid-template-columns: 1fr; } .detail-stats div { padding: 14px 16px; } .invite-bar, .section-heading { align-items: stretch; flex-direction: column; } .invite-bar .secondary-button { align-self: flex-start; } .guest-stats { grid-template-columns: repeat(2, 1fr); } .budget-summary-cards, .budget-categories, .expense-form { grid-template-columns: 1fr; } .expense-row { grid-template-columns: 1fr auto; } .expense-actions { grid-column: 1 / -1; } .weather-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .weather-details-form, .weather-advice-grid { grid-template-columns: 1fr; } .weather-heading-row, .weather-flags { align-items: flex-start; flex-direction: column; } .weather-checklist-addition { align-items: flex-start; flex-direction: column; } .timing-suggestion { flex-direction: column; gap: 4px; } .timing-suggestion strong { flex-basis: auto; } .auth-page { grid-template-columns: 1fr; } .auth-intro { min-height: 330px; padding: 25px 25px 40px; } .auth-intro > div { margin-top: 60px; padding: 0; } .auth-intro h1 { font-size: 48px; } .auth-panel { padding: 45px 25px; } .choice-row { grid-template-columns: 1fr; } }

@@ -4,6 +4,7 @@ import api, { apiErrorMessage } from '../api';
 import Navbar from '../components/Navbar';
 import Spinner from '../components/Spinner';
 import BudgetTracker from '../components/BudgetTracker';
+import WeatherCard from '../components/WeatherCard';
 
 export default function EventDetail() {
   const { id } = useParams();
@@ -46,6 +47,7 @@ export default function EventDetail() {
     <div className="detail-stats"><div><span>LOCATION</span><strong>{event.location}</strong></div><div><span>DATE</span><strong>{event.date ? formatDate(event.date) : 'Not set'}</strong></div><div><span>PLANNED GUESTS</span><strong>{event.guestCount}</strong></div><div><span>BUDGET</span><strong>₹{Number(event.budget).toLocaleString('en-IN')}</strong></div></div>
     <div className="invite-bar"><div><strong>Invite guests</strong><span>Share a public RSVP link for this event.</span></div><button className="secondary-button" onClick={copyInvite}>{copied ? 'Copied!' : 'Copy RSVP link'}</button></div>
     <BudgetTracker event={event} />
+    <WeatherCard event={event} onEventUpdated={setEvent} />
     <div className="detail-grid"><section className="content-panel"><h2>Agenda</h2>{event.agenda?.map((item, index) => <div className="agenda-row" key={`${item.time}-${index}`}><strong>{item.time}</strong><span>{item.activity}</span></div>)}</section>
       <section className="content-panel"><h2>Checklist <small>{event.checklist?.filter((item) => item.done).length}/{event.checklist?.length}</small></h2><div className="checklist">{event.checklist?.map((item, index) => <label className={item.done ? 'check-row done' : 'check-row'} key={`${item.task}-${index}`}><input type="checkbox" checked={Boolean(item.done)} onChange={() => toggle(index)} /><span>{item.task}</span></label>)}</div></section>
       <section className="content-panel budget-panel"><h2>Budget split</h2>{event.budgetSplit?.map((item) => <div className="budget-row" key={item.category}><span>{item.category}</span><strong>₹{Number(item.amount).toLocaleString('en-IN')}</strong></div>)}</section>
